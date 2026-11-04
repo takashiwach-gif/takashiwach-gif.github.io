@@ -1,7 +1,5 @@
 name: Publish Debate Map
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       release_tag:
@@ -27,7 +25,7 @@ jobs:
       - name: Download reviewed static build
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern 'debate-map-web.zip' --dir artifact
           mkdir site
