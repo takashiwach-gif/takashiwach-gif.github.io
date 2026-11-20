@@ -20,6 +20,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check out the retention script
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          path: repo
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Download reviewed static build
@@ -31,6 +36,15 @@ jobs:
           mkdir site
           unzip -q artifact/debate-map-web.zip -d site
           test -f site/index.html
+      - name: Keep previous release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          node repo/.github/scripts/retain-assets.mjs --site=site --tag="$RELEASE_TAG" --repo="$GITHUB_REPOSITORY" --live-url=https://takashiwach-gif.github.io/release.json
+          unzip -p artifact/debate-map-web.zip index.html | cmp - site/index.html
+          unzip -p artifact/debate-map-web.zip sw.js | cmp - site/sw.js
+          unzip -p artifact/debate-map-web.zip manifest.webmanifest | cmp - site/manifest.webmanifest
       - name: Upload static site
         uses: actions/upload-pages-artifact@v4
         with:
