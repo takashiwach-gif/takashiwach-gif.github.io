@@ -1,0 +1,7 @@
+{
+  "tag": "web-20261128-guest-rc15-mobile",
+  "zipSha256": "141edd070bdf3405739ad4761110f0a8fcd65cc00aaa0190b630548877bba770",
+  "purpose": "rollback",
+  "failedCandidate": "web-20261205-guest-rc17-mobile",
+  "created": "2026-12-06T02:58:56.458Z"
+}
