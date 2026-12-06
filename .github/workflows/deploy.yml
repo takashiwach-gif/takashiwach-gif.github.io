@@ -6,10 +6,16 @@ on:
         description: Release containing debate-map-web.zip
         required: true
         type: string
+      retain_tags:
+        description: Extra release tags whose assets stay served (rollback after a failed candidate), comma separated
+        required: false
+        default: ''
+        type: string
 permissions:
   contents: read
   pages: write
   id-token: write
+  deployments: read
 concurrency:
   group: github-pages
   cancel-in-progress: false
@@ -25,6 +31,16 @@ jobs:
         with:
           sparse-checkout: .github/scripts
           path: repo
+      - name: Require a unique deployment identity
+        # Pages names each deployment after GITHUB_SHA. Every run since Nov 28 shared config commit 9c81103b,
+        # so the deployment ID and status URL could not tell runs apart (Core1315). Dispatch from a fresh
+        # release-pin commit; this run's own environment deployment must be the only one with this SHA.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&sha=$GITHUB_SHA&per_page=100" --jq length)
+          echo "deployments with $GITHUB_SHA: $count"
+          test "$count" -eq 1 || { echo "::error::commit $GITHUB_SHA was already deployed; add a release-pin commit and dispatch again"; exit 1; }
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Download reviewed static build
@@ -40,8 +56,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
+          RETAIN_TAGS: ${{ inputs.retain_tags }}
         run: |
-          node repo/.github/scripts/retain-assets.mjs --site=site --tag="$RELEASE_TAG" --repo="$GITHUB_REPOSITORY" --live-url=https://takashiwach-gif.github.io/release.json
+          node repo/.github/scripts/retain-assets.mjs --site=site --tag="$RELEASE_TAG" --repo="$GITHUB_REPOSITORY" --live-url=https://takashiwach-gif.github.io/release.json --also-retain="$RETAIN_TAGS" --build="$GITHUB_SHA:$GITHUB_RUN_ID"
           unzip -p artifact/debate-map-web.zip index.html | cmp - site/index.html
           unzip -p artifact/debate-map-web.zip sw.js | cmp - site/sw.js
           unzip -p artifact/debate-map-web.zip manifest.webmanifest | cmp - site/manifest.webmanifest
