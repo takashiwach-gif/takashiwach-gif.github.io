@@ -1,0 +1,1 @@
+import"./canvasLibrary-3rS_AZXL.js";import"./mapIO-lW7DAlyF.js";import"./importUtils-BbpYApYw.js";var e=null;async function t(){await e?.settle()}export{t as accountAutosaveSettle};

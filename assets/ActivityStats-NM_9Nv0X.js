@@ -1,0 +1,1 @@
+import"./rolldown-runtime-9C0vUP4u.js";import{i as e,t}from"./vendor-react-OJ-zOoHe.js";import"./canvasLibrary-DjJep50N.js";e(),t(),new Intl.NumberFormat(`en`,{notation:`compact`,maximumFractionDigits:1});

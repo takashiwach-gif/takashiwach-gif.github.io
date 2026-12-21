@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://player.twitch.tv https://geo.dailymotion.com https://open.spotify.com 'sha256-3hfP7BTxi8wmyg/Vj0/wxQu3fVmGLvu4fRnDz8POehQ=' 'sha256-eHtazTRuIHd93PgOdiSgvWGXr6QmX87GiTRhpFd705c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://www.dailymotion.com https://s1.dmcdn.net https://s2.dmcdn.net https://i.vimeocdn.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://player.twitch.tv https://clips.twitch.tv https://www.dailymotion.com https://geo.dailymotion.com https://open.spotify.com; connect-src 'self' https://vimeo.com https://gbcljwvzdvnxxwbmqydm.supabase.co wss://gbcljwvzdvnxxwbmqydm.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#FBF6E8" />
+    <meta name="theme-color" content="#18120D" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Debate Map" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Debate Map</title>
+    <meta name="description" content="Map arguments, support, and rebuttals on a canvas." />
+    <!-- Brand revision: owner-created Photoshop export, DM-CUSTOM-LOGO-UI-01. -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Generic preview tags only: share links carry the debate in the #fragment, which never reaches a
+         server, so no per-debate text belongs here. Builds make the image URLs absolute (VITE_PUBLIC_ORIGIN). -->
+    <meta property="og:title" content="Debate Map" />
+    <meta property="og:description" content="Map arguments, support, and rebuttals on a canvas." />
+    <meta property="og:image" content="https://takashiwach-gif.github.io/og-image.png" />
+    <meta property="og:image:alt" content="Debate Map copper branching logo" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Debate Map" />
+    <meta name="twitter:description" content="Map arguments, support, and rebuttals on a canvas." />
+    <meta name="twitter:image" content="https://takashiwach-gif.github.io/og-image.png" />
+    <meta name="twitter:image:alt" content="Debate Map copper branching logo" />
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/$/, '')
+        if (path.slice(-9) === '/screen-a' && path.slice(-14) !== '/screen-a.html') {
+          location.replace(path + '.html' + location.search + location.hash)
+          return
+        }
+        if (location.hash === '#screen-a' || location.hash === '#/screen-a') {
+          location.replace((path || '') + '/screen-a.html')
+        }
+      })()
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Optional typography, never render-blocking (DM-GUEST-NONBLOCKING-FONTS-CORE-01): a pending stylesheet
+         froze WebKit frames and the Continue as Guest click (UI 1289). Loaded as print so it never blocks, then
+         switched to all once it arrives. Offline or blocked, the system fallback fonts stay. -->
+    <link id="dm-fonts" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" crossorigin="anonymous" />
+    <script>
+      (function () {
+        var link = document.getElementById('dm-fonts')
+        if (!link) return
+        var apply = function () { link.media = 'all' }
+        if (link.sheet) apply()
+        else link.addEventListener('load', apply)
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/main-BDFaHcgW.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-9C0vUP4u.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-OJ-zOoHe.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-localforage-D7efZa5U.js">
+    <link rel="modulepreload" crossorigin href="/assets/safeUrl-Bd70NLbh.js">
+    <link rel="modulepreload" crossorigin href="/assets/userSystem-BR0lVqNp.js">
+    <link rel="modulepreload" crossorigin href="/assets/mediaParse-BBmsKZ8O.js">
+    <link rel="modulepreload" crossorigin href="/assets/canvasLibrary-DjJep50N.js">
+    <link rel="modulepreload" crossorigin href="/assets/convictionLabels-DcJTyfqL.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-dompurify-D2gWityX.js">
+    <link rel="modulepreload" crossorigin href="/assets/types-ByWa9Idj.js">
+    <link rel="modulepreload" crossorigin href="/assets/importUtils-5dpoAIyJ.js">
+    <link rel="modulepreload" crossorigin href="/assets/shareUtils-ZBnmPTNI.js">
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-DdBB-4Xk.js">
+    <link rel="modulepreload" crossorigin href="/assets/testMapMeta-ByJLPB94.js">
+    <link rel="modulepreload" crossorigin href="/assets/relativeTime-VnbjhMuT.js">
+    <link rel="modulepreload" crossorigin href="/assets/appNavigation-GENXcwgf.js">
+    <link rel="modulepreload" crossorigin href="/assets/useDismiss-QNWE3HUP.js">
+    <link rel="modulepreload" crossorigin href="/assets/theme-Dgnea3hx.js">
+    <link rel="modulepreload" crossorigin href="/assets/LazyBoundary-CcIAY-DB.js">
+    <link rel="modulepreload" crossorigin href="/assets/useFocusTrap-C85a4f25.js">
+    <link rel="modulepreload" crossorigin href="/assets/ActivityStats-NM_9Nv0X.js">
+    <link rel="stylesheet" crossorigin href="/assets/theme-lZK4r1qw.css">
+    <link rel="stylesheet" crossorigin href="/assets/ActivityStats-637aVM66.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-BAVmJH2B.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

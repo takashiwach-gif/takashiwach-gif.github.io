@@ -1,0 +1,1 @@
+var e=(e,t)=>typeof e==`number`&&Number.isFinite(e)&&Math.abs(e)<=t;function t(t){if(!t||typeof t!=`object`)return null;let n=t;return n.version!==1||!e(n.latitude,90)||!e(n.longitude,180)?null:{version:1,latitude:n.latitude,longitude:n.longitude,label:typeof n.label==`string`?n.label.replace(/[\u0000-\u001f]/g,``).slice(0,200):``}}export{e as n,t};

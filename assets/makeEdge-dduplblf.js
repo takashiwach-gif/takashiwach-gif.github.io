@@ -1,0 +1,1 @@
+import{Et as e}from"./canvasLibrary-B7MpMlXa.js";function t(t,n){let r=e();return{...t,id:t.id??`e-${t.source}-${t.target}`,type:`debate`,animated:!1,data:{type:n,createdAt:r,updatedAt:r},style:{strokeWidth:n===`note-link`?1.5:2}}}export{t};
